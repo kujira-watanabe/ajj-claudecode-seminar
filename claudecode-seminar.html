@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>超入門 ClaudeCodeを知ってとりあえず使ってみよう</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      color: #333;
+      background: #fff;
+    }
+
+    /* ヘッダー */
+    header {
+      background: #1a1a2e;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header .tag {
+      display: inline-block;
+      background: #e94560;
+      color: white;
+      font-size: 13px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    header h1 {
+      font-size: clamp(22px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    header h1 span { color: #f5a623; }
+    header p {
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      padding-left: 14px;
+      border-left: 5px solid #e94560;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+    }
+
+    /* 説明文 */
+    .lead {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #444;
+      margin-bottom: 16px;
+    }
+
+    /* カード */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: #f8f8f8;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* タイムライン */
+    .timeline {
+      margin-top: 24px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .timeline-time {
+      min-width: 80px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e94560;
+      padding-top: 2px;
+    }
+    .timeline-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .timeline-body p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* デモリスト */
+    .demo-list {
+      margin-top: 24px;
+      list-style: none;
+    }
+    .demo-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .demo-list li:last-child { border-bottom: none; }
+    .demo-arrow {
+      color: #e94560;
+      font-size: 18px;
+      min-width: 20px;
+      padding-top: 1px;
+    }
+    .demo-list .prompt {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+      background: #f0f0f0;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+    .demo-list .result {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* CTAセクション */
+    .cta-section {
+      background: #1a1a2e;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .cta-section h2 span { color: #f5a623; }
+    .cta-section p {
+      font-size: 16px;
+      color: #aaa;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    .cta-box {
+      background: #fff;
+      color: #1a1a2e;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .cta-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .cta-box ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .cta-box ul li {
+      font-size: 15px;
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+      color: #333;
+      line-height: 1.6;
+    }
+    .cta-box ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #e94560;
+      font-weight: 700;
+    }
+    .price-badge {
+      background: #e94560;
+      color: white;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+    .price span {
+      font-size: 14px;
+      font-weight: 400;
+      color: #666;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      color: #aaa;
+      background: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+  <div class="tag">超入門セミナー</div>
+  <h1><span>ClaudeCode</span>を知って<br>とりあえず使ってみよう</h1>
+  <p>2026年4月9日（木）｜ 60分</p>
+</header>
+
+<!-- ClaudeCodeとは -->
+<section>
+  <h2>ClaudeCodeってなに？</h2>
+  <p class="lead">
+    ClaudeCodeは、<strong>日本語で話しかけるだけ</strong>でパソコンの作業をやってくれるAIツールです。<br>
+    プログラミングの知識は不要。「〜して」と入力するだけで動きます。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>日本語でOK</h3>
+      <p>難しいコマンドは不要。話しかけるように指示するだけ。</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>即座に動く</h3>
+      <p>指示した瞬間に作業が始まる。待ち時間ほぼゼロ。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔁</div>
+      <h3>何でも頼める</h3>
+      <p>資料まとめ、ファイル整理、アプリ作成まで幅広く対応。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- 今日のタイムライン -->
+<section>
+  <h2>今日のタイムライン</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">0〜5分</div>
+      <div class="timeline-body">
+        <h3>オープニング</h3>
+        <p>今日やること・ClaudeCodeの全体像</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">5〜15分</div>
+      <div class="timeline-body">
+        <h3>ClaudeCodeとは？</h3>
+        <p>なぜ今話題なのか・何ができるのか</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15〜50分</div>
+      <div class="timeline-body">
+        <h3>デモ：話しかけるだけで動く様子を見てみよう</h3>
+        <p>実際の操作を見ながら「こんなに簡単なの？」を体感する</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">50〜60分</div>
+      <div class="timeline-body">
+        <h3>次のステップのご案内</h3>
+        <p>ClaudeCode × Supabaseでアプリを作る5月ブートキャンプ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- デモ内容 -->
+<section>
+  <h2>デモで見せること</h2>
+  <p class="lead">すべて日本語で話しかけるだけ。これが本当にできるのを目の前で見せます。</p>
+  <ul class="demo-list">
+    <li>
+      <div class="demo-arrow">→</div>
+      <div>
+        <div class="prompt">「今日のTODOをまとめて」</div>
+        <div class="result">タスクが一瞬で整理される</div>
+      </div>
+    </li>
+    <li>
+      <div class="demo-arrow">→</div>
+      <div>
+        <div class="prompt">「この議事録から要点を抜き出して」</div>
+        <div class="result">会議の内容が箇条書きでまとまる</div>
+      </div>
+    </li>
+    <li>
+      <div class="demo-arrow">→</div>
+      <div>
+        <div class="prompt">「このフォルダのファイルを整理して」</div>
+        <div class="result">ファイルが自動で分類・整理される</div>
+      </div>
+    </li>
+    <li>
+      <div class="demo-arrow">→</div>
+      <div>
+        <div class="prompt">「簡単なWebページを作って」</div>
+        <div class="result">HTMLファイルが数秒で生成される</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>次は<span>自分でアプリを作る</span>番です</h2>
+  <p>
+    ClaudeCode × Supabaseで、<br>
+    本物のWebアプリをゼロから作りましょう。
+  </p>
+  <div class="cta-box">
+    <h3>5月ブートキャンプ</h3>
+    <ul>
+      <li>サブスク管理アプリを実際に作る</li>
+      <li>ClaudeCodeを使って開発を体験</li>
+      <li>プログラミング未経験でもOK</li>
+      <li>少人数制・質問し放題</li>
+    </ul>
+    <div class="price-badge">今日参加者 特別価格</div><br>
+    <div class="price">¥9,800 <span>（通常 ¥39,000）</span></div>
+  </div>
+</div>
+
+<footer>
+  © 2026 AJJブートキャンプ
+</footer>
+
+</body>
+</html>
