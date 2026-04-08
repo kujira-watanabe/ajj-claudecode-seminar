@@ -13,7 +13,6 @@
       background: #fff;
     }
 
-    /* ヘッダー */
     header {
       background: #1a1a2e;
       color: white;
@@ -37,12 +36,8 @@
       margin-bottom: 16px;
     }
     header h1 span { color: #f5a623; }
-    header p {
-      font-size: 16px;
-      color: #aaa;
-    }
+    header p { font-size: 16px; color: #aaa; }
 
-    /* セクション共通 */
     section {
       padding: 60px 20px;
       max-width: 800px;
@@ -56,13 +51,8 @@
       border-left: 5px solid #e94560;
     }
 
-    /* 区切り */
-    .divider {
-      border: none;
-      border-top: 1px solid #eee;
-    }
+    .divider { border: none; border-top: 1px solid #eee; }
 
-    /* 説明文 */
     .lead {
       font-size: 17px;
       line-height: 1.9;
@@ -82,25 +72,53 @@
       border-radius: 12px;
       padding: 24px;
     }
-    .card .icon {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-    .card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .card p {
+    .card .icon { font-size: 32px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #666; line-height: 1.7; }
+
+    /* 比較テーブル */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
       font-size: 14px;
-      color: #666;
-      line-height: 1.7;
+    }
+    .compare-table th {
+      background: #1a1a2e;
+      color: white;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .compare-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: #333;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:nth-child(even) td { background: #fafafa; }
+    .highlight-col { background: #fff8f0 !important; }
+    .badge {
+      display: inline-block;
+      background: #f5a623;
+      color: #1a1a2e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
     }
 
     /* タイムライン */
-    .timeline {
-      margin-top: 24px;
-    }
+    .timeline { margin-top: 24px; }
     .timeline-item {
       display: flex;
       gap: 20px;
@@ -113,22 +131,11 @@
       color: #e94560;
       padding-top: 2px;
     }
-    .timeline-body h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .timeline-body p {
-      font-size: 14px;
-      color: #666;
-      line-height: 1.7;
-    }
+    .timeline-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .timeline-body p { font-size: 14px; color: #666; line-height: 1.7; }
 
     /* デモリスト */
-    .demo-list {
-      margin-top: 24px;
-      list-style: none;
-    }
+    .demo-list { margin-top: 24px; list-style: none; }
     .demo-list li {
       display: flex;
       align-items: flex-start;
@@ -137,12 +144,7 @@
       border-bottom: 1px solid #eee;
     }
     .demo-list li:last-child { border-bottom: none; }
-    .demo-arrow {
-      color: #e94560;
-      font-size: 18px;
-      min-width: 20px;
-      padding-top: 1px;
-    }
+    .demo-arrow { color: #e94560; font-size: 18px; min-width: 20px; padding-top: 1px; }
     .demo-list .prompt {
       font-size: 15px;
       font-weight: 700;
@@ -154,12 +156,46 @@
       border-radius: 6px;
       font-family: monospace;
     }
-    .demo-list .result {
-      font-size: 13px;
-      color: #666;
+    .demo-list .result { font-size: 13px; color: #666; }
+
+    /* 準備リスト */
+    .prep-list { list-style: none; margin-top: 24px; }
+    .prep-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f8f8f8;
+      margin-bottom: 12px;
+    }
+    .prep-num {
+      min-width: 32px;
+      height: 32px;
+      background: #e94560;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .prep-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .prep-body p { font-size: 14px; color: #666; line-height: 1.7; }
+    .prep-body a { color: #e94560; text-decoration: none; }
+    .prep-body .free-badge {
+      display: inline-block;
+      background: #27ae60;
+      color: white;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      font-weight: 700;
     }
 
-    /* CTAセクション */
+    /* CTA */
     .cta-section {
       background: #1a1a2e;
       color: white;
@@ -188,15 +224,8 @@
       margin: 0 auto;
       text-align: left;
     }
-    .cta-box h3 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-    .cta-box ul {
-      list-style: none;
-      margin-bottom: 24px;
-    }
+    .cta-box h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
+    .cta-box ul { list-style: none; margin-bottom: 24px; }
     .cta-box ul li {
       font-size: 15px;
       padding: 6px 0;
@@ -221,18 +250,9 @@
       display: inline-block;
       margin-bottom: 8px;
     }
-    .price {
-      font-size: 28px;
-      font-weight: 800;
-      color: #1a1a2e;
-    }
-    .price span {
-      font-size: 14px;
-      font-weight: 400;
-      color: #666;
-    }
+    .price { font-size: 28px; font-weight: 800; color: #1a1a2e; }
+    .price span { font-size: 14px; font-weight: 400; color: #666; }
 
-    /* フッター */
     footer {
       text-align: center;
       padding: 30px;
@@ -255,8 +275,9 @@
 <section>
   <h2>ClaudeCodeってなに？</h2>
   <p class="lead">
-    ClaudeCodeは、<strong>日本語で話しかけるだけ</strong>でパソコンの作業をやってくれるAIツールです。<br>
-    プログラミングの知識は不要。「〜して」と入力するだけで動きます。
+    ClaudeCodeは、Anthropicが開発した<strong>AIエージェント型の作業ツール</strong>です。<br>
+    ターミナル（黒い画面）上で動き、日本語で指示するだけでファイル操作・コード作成・調査など<strong>あらゆる作業を自律的にこなします。</strong><br>
+    プログラミング知識は不要。「〜して」と話しかけるだけで動きます。
   </p>
 
   <div class="card-grid">
@@ -266,9 +287,9 @@
       <p>難しいコマンドは不要。話しかけるように指示するだけ。</p>
     </div>
     <div class="card">
-      <div class="icon">⚡</div>
-      <h3>即座に動く</h3>
-      <p>指示した瞬間に作業が始まる。待ち時間ほぼゼロ。</p>
+      <div class="icon">🤖</div>
+      <h3>自律的に動く</h3>
+      <p>指示した内容を自分で考えて、計画→実行→確認まで一人でやる。</p>
     </div>
     <div class="card">
       <div class="icon">🔁</div>
@@ -280,7 +301,128 @@
 
 <hr class="divider">
 
-<!-- 今日のタイムライン -->
+<!-- 今の文脈 -->
+<section>
+  <h2>なぜ今、話題なのか？</h2>
+  <p class="lead">
+    2025〜2026年、AIツールは「補助」から「自律」へ大きくシフトしました。<br>
+    以前のAIは「次の単語を予測する」程度でしたが、今のAIエージェントは<strong>「目標を与えると自分で考えて動き続ける」</strong>ところまで進化しています。
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>2023年まで</h3>
+      <p>ChatGPTが登場。質問に答えてくれるAI。でも「実行」はできなかった。</p>
+    </div>
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>2024年</h3>
+      <p>CursorなどAI補完ツールが普及。コードを書く速度が劇的に上がった。</p>
+    </div>
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>2025〜2026年</h3>
+      <p>ClaudeCode・Antigravityなどが登場。AIが「自分で考えて動く」時代へ。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ツール比較 -->
+<section>
+  <h2>Cursor・Antigravityとの違いは？</h2>
+  <p class="lead">
+    似たようなAIツールがいくつかありますが、それぞれ得意なことが違います。
+  </p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>比較ポイント</th>
+        <th>Cursor</th>
+        <th>Google Antigravity</th>
+        <th>ClaudeCode <span class="badge">今日</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>主な使い方</td>
+        <td>コードを書くときのAI補完</td>
+        <td>アプリ開発を自律的に進める</td>
+        <td class="highlight-col">何でも話しかけて頼む</td>
+      </tr>
+      <tr>
+        <td>動作場所</td>
+        <td>VS Code（エディタ）上</td>
+        <td>ブラウザ上の専用画面</td>
+        <td class="highlight-col">ターミナル（どこでも）</td>
+      </tr>
+      <tr>
+        <td>プログラミング<br>知識</td>
+        <td>ある程度必要</td>
+        <td>少なくてもOK</td>
+        <td class="highlight-col">ほぼ不要</td>
+      </tr>
+      <tr>
+        <td>得意なこと</td>
+        <td>コード補完・修正</td>
+        <td>アプリの自動開発</td>
+        <td class="highlight-col">何でも屋（秘書・開発・調査）</td>
+      </tr>
+      <tr>
+        <td>料金</td>
+        <td>月$20〜</td>
+        <td>無料〜（招待制）</td>
+        <td class="highlight-col">月$20〜（Claude Pro）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:16px; font-size:14px; color:#666; line-height:1.8;">
+    Cursorは「コードを書く人が速く書くためのツール」。<br>
+    Antigravityは「アプリ開発を自動化するツール」。<br>
+    <strong>ClaudeCodeは「日常業務から開発まで、何でも話しかけて動かせるツール」。</strong>
+  </p>
+</section>
+
+<hr class="divider">
+
+<!-- 準備するもの -->
+<section>
+  <h2>始めるのに必要な準備</h2>
+  <p class="lead">たった3ステップ。難しい設定は一切ありません。</p>
+
+  <ul class="prep-list">
+    <li>
+      <div class="prep-num">1</div>
+      <div class="prep-body">
+        <h3>Claudeのアカウントを作る <span class="free-badge">無料</span></h3>
+        <p>claude.ai にアクセスしてGoogleアカウントでサインアップするだけ。<br>Pro版（月$20）にするとClaudeCodeが使えるようになります。</p>
+      </div>
+    </li>
+    <li>
+      <div class="prep-num">2</div>
+      <div class="prep-body">
+        <h3>Node.jsをインストール</h3>
+        <p>ClaudeCodeを動かすために必要なソフト。<br>
+        <a href="https://nodejs.org" target="_blank">nodejs.org</a> からダウンロードしてインストールするだけ（難しくないです）。</p>
+      </div>
+    </li>
+    <li>
+      <div class="prep-num">3</div>
+      <div class="prep-body">
+        <h3>ClaudeCodeをインストール</h3>
+        <p>ターミナルを開いて、以下の1行をコピペして実行するだけ：<br>
+        <code style="background:#f0f0f0; padding:4px 8px; border-radius:4px; font-size:13px;">npm install -g @anthropic-ai/claude-code</code></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<hr class="divider">
+
+<!-- タイムライン -->
 <section>
   <h2>今日のタイムライン</h2>
   <div class="timeline">
@@ -294,8 +436,8 @@
     <div class="timeline-item">
       <div class="timeline-time">5〜15分</div>
       <div class="timeline-body">
-        <h3>ClaudeCodeとは？</h3>
-        <p>なぜ今話題なのか・何ができるのか</p>
+        <h3>ClaudeCodeとは？なぜ今話題？</h3>
+        <p>AIツールの流れとClaudeCodeの位置づけ</p>
       </div>
     </div>
     <div class="timeline-item">
